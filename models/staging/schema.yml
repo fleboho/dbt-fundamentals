@@ -5,8 +5,14 @@ models:
     - name: stg_customers
       description: "customer staging model"
       columns:
-          - name: id
+          - name: customer_id
             description: "The primary key for this table"
             data_tests:
                 - unique
                 - not_null
+    - name: stg_orders
+      columns:
+        - name: order_id
+          data_tests:
+            - unique
+            - not_null
