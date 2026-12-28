@@ -1,0 +1,17 @@
+version: 2
+
+sources:
+  - name: jaffle_shop
+    database: raw
+    schema: jaffle_shop
+    tables:
+      - name: customers
+        description: the source customers table
+        columns:
+          - name: id
+            data_tests:
+              - not_null
+      - name: orders
+        description: the source orders table
+      - name: stripe_payments
+        description: the order payments table from stripe channel
