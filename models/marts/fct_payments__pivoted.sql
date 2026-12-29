@@ -1,10 +1,6 @@
 {{
   config(
-    materialized = 'incremental',
-    incremental_strategy = 'merge',
-    unique_key = 'order_id',
-    full_refresh = none,
-    on_schema_change = 'append_new_columns'
+    materialized = 'table'
   )
 }}
 
@@ -19,12 +15,13 @@ payments as (
 final_cte as (
   select
     p.order_id
+    ,count(*) payment_count
+    ,sum(p.payment_amount) as total_payment_amount
 
-    ,sum(payment_amount) as total_payment_amount
     {% for method in payment_methods %}
-        ,sum(case when p.payment_method == '{{ method }}') then payment_amount else  end) {{method}}_amount
+      ,sum(case when p.payment_method == '{{ method }}' then p.payment_amount else 0 end) {{method}}_amount
     {% endfor %}
-  from payment as o
+  from payments as p
   group by p.order_id
 )
 select
