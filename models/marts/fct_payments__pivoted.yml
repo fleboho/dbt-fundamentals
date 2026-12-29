@@ -1,0 +1,13 @@
+version: 2
+
+models:
+  - name: fct_payment__pivoted
+    columns:
+      - name: order_id
+        data_sets:
+          - unique
+          - not_null
+          - relationships:
+              aguments:
+                to: ref('fct_orders')
+                field: order_id
