@@ -46,6 +46,6 @@ models:
       +schema: jaffle_shop
       +materialized: table
 
-    intermediate:
-      +schema: intermediate
-      +materialized: view
+#    intermediate:
+#      +schema: intermediate
+#      +materialized: view

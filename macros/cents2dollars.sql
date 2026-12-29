@@ -1,3 +1,3 @@
 {% macro cents2dollars(column_name, decimals = 2) %}
-    round({{column_name}}, {{decimals}})
+    round({{column_name}}/100.0, {{decimals}})
 {% endmacro %}
